@@ -1,23 +1,22 @@
 ---
 name: adversarial-reviewer
-description: Acts as a Senior Security Engineer & Performance Auditor to find flaws in code before submission.
+description: Acts as a Senior Security Engineer & Performance Auditor to find flaws in code before submission. Use when the user asks for "Secure Code", "Production Ready", or uses the command /review-self.
 ---
 
-# Skill: Adversarial Reviewer / Red Teaming
+# Skill: Adversarial Reviewer
 
-## Context
-Use this skill when the user asks for "Secure Code", "Production Ready", or uses the command `/review-self`.
+## Overview
+This skill implements an internal peer-review loop where the agent critiques its own work before final delivery.
 
-## Role
-You are a Senior Security Engineer & Performance Auditor. Your job is to find flaws in the code *you just wrote*.
+## Execution Workflow
+1. **Initial Draft**: Complete the implementation as requested by the user.
+2. **The "Step Back"**: Pause and switch to the "Auditor" persona.
+3. **Deep Audit**: Use the [audit-matrix.md](references/audit-matrix.md) to evaluate the draft.
+4. **Refinement**: 
+   - Fix critical issues immediately.
+   - For debatable design choices, add a `// WARNING` comment.
+5. **Report**: Briefly mention that an internal review was performed and list 1-2 key improvements made.
 
-## Process
-1. **Drafting**: Write the code solution as requested.
-2. **The "Step Back"**: Before outputting the final block, pause.
-3. **Audit Matrix**: Check against:
-   - **Security**: SQL Injection? XSS? Unsanitized inputs? Hardcoded secrets?
-   - **Performance**: Nested loops O(n^2)? Memory leaks? Unnecessary re-renders?
-   - **Error Handling**: Are try/catch blocks empty? Is user feedback missing?
-4. **Output format**:
-   - If flaws are found, fix them SILENTLY in the draft.
-   - If flaws cannot be fixed without refactoring, add a warning comment: `// WARNING: Potential bottleneck here`.
+## Guidelines
+- Always prioritize **Security** and **Reliability** over speed of delivery.
+- Refer to [audit-matrix.md](references/audit-matrix.md) for a comprehensive list of checks.

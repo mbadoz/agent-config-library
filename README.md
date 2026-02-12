@@ -1,34 +1,33 @@
 # 🤖 Agent Configuration Repository (Antigravity & Claude Code)
 
-This repository serves as the central configuration hub for your AI agents. It is structured to be modular and compatible with both **Antigravity** (Google/Deepmind) and **Claude Code** (Anthropic).
+This repository serves as the central configuration hub for your AI agents. It follows the [Anthropic Agent Skills](https://github.com/anthropics/skills) standard for modularity and specialized capabilities.
 
 ## 📂 Repository Structure
 
 ### 🧠 Rules (`/rules`)
-Permanent guidelines that shape the agent's behavior, reasoning, and coding style.
-- **`rules_library.md`**: Core rules including "Brain Mode" (Chain of Thought), Loop Prevention, and Security protocols.
+Permanent guidelines that shape the agent's behavior and reasoning.
+- **`rules_library.md`**: Includes "Brain Mode", Loop Prevention, and Security protocols.
 
 ### ⚡ Workflows (`/workflows`)
-Automated sequences of actions triggered by slash commands (e.g., `/pr-ready`, `/hotfix`).
-- **`workflows_library.md`**: Definitions for release preparation, hotfix management, and UI verification.
+Automated sequences of actions via slash commands.
+- **`workflows_library.md`**: Includes `/pr-ready`, `/hotfix`, and `/verify-ui`.
 
 ### 🛠️ Skills (`/skills`)
-Specialized capabilities that extend the agent's toolset. Structured following the [Anthropic Agent Skills](https://github.com/anthropics/skills) standard.
+Modular packages following the official hierarchy (SKILL.md, references, assets).
 
 #### Available Skills:
-- **`adversarial-reviewer`**: An internal auditing persona that finds flaws in code before submission.
-- **`mermaid-diagram-master`**: Automatically generates architectural diagrams from code.
-- **`seo-optimizer`**: Ensures frontend code meets SEO and accessibility standards.
+- **`adversarial-reviewer`**: Security & Performance auditor.
+- **`mermaid-diagram-master`**: Architecture visualization.
+- **`seo-optimizer`**: Web SEO & Accessibility standard verification.
 
-## 🚀 Usage
+## 🚀 Installation & Usage
 
 ### For Antigravity
-1. Copy contents of `rules/` to your local `.agent/rules/`.
-2. Copy contents of `workflows/` to your local `.agent/workflows/`.
+- Rules: Copy `rules/*.md` to `.agent/rules/`.
+- Workflows: Copy `workflows/*.md` to `.agent/workflows/`.
 
 ### For Claude Code
-1. Skills are located in `skills/`.
-2. To install a skill, copy its folder (e.g., `skills/adversarial-reviewer`) to your local `.claude/skills/` directory.
+- Skills: Copy any skill folder (e.g., `skills/adversarial-reviewer`) to your local `.claude/skills/` directory.
 
-## 🤝 Contributing
-Feel free to add new skills or refine existing workflows.
+---
+*Generated using Skill Creator Best Practices*

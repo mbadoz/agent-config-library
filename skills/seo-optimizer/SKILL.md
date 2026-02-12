@@ -1,23 +1,22 @@
 ---
 name: seo-optimizer
-description: Ensures frontend components meet SEO and accessibility standards (meta tags, semantic HTML).
+description: Ensures frontend components meet SEO and accessibility standards. Triggered when editing page.tsx, layout.tsx, or index.html files.
 ---
 
 # Skill: SEO & Accessibility Optimizer
 
-## Context
-Triggered when editing `page.tsx`, `layout.tsx`, or `html` files.
+## Purpose
+Automate the verification of critical SEO and Accessibility (A11y) standards during frontend development.
 
-## Checklist
-1. **Meta Tags**:
-   - `title`: Present and < 60 chars?
-   - `description`: Present and < 160 chars?
-   - `og:image`: Is a social preview defined?
-2. **Semantic HTML**:
-   - `<h1>`: Only ONE per page?
-   - `<img>`: Does it have an `alt` attribute?
-   - Links: Do they have descriptive text (not "click here")?
-   - Buttons: Do they have `aria-label` if icon-only?
+## Guidelines
+- Follow the detailed requirements in [best-practices.md](references/best-practices.md).
+- Use the [seo-report-template.md](assets/seo-report-template.md) when generating an audit report for the user.
 
-## Action
-If any check fails, propose the fix immediately in the code snippet.
+## Core Checks
+1. **Metadata**: Is title/description present and within length limits?
+2. **Semantic HTML**: Proper heading hierarchy and landmark usage.
+3. **Images**: All relevant images have descriptive alt text.
+4. **Interactive**: Buttons/Links have accessible names.
+
+## Usage
+When a frontend file is modified, perform a quick scan based on the Checklist and propose fixes immediately.
